@@ -296,3 +296,194 @@ Created `CLAUDE.md` at the project root with:
 - Linked table of all 3 context files and 13 rule files with one-line descriptions
 - Four non-negotiable build gates
 - Quick-reference list of 10 most critical rules (no `any`, no hardcoded strings, no `console.*`, etc.)
+
+---
+
+## Session 2 — 2026-06-09 — Application Scaffold & Dashboard Build
+
+---
+
+### 16. Basic React Application Scaffold
+
+**Prompt:**
+> Scaffold basic react application v19
+
+**Initial Response (rejected):**
+Claude attempted to scaffold the full enterprise architecture (65+ files including infrastructure, features, SCSS token system, MSW mock server, etc.) following all rule files from Session 1. User interrupted and clarified they only wanted a minimal Hello World.
+
+**Correction Prompt:**
+> just the default react application with hello world not the whole coding scenario
+
+**Decision / Output:**
+Scaffolded a minimal Vite + React 19 + TypeScript Hello World application:
+- `package.json` — React 19, react-dom, TypeScript, Vite, @vitejs/plugin-react
+- `tsconfig.json` — references tsconfig.app.json and tsconfig.node.json
+- `tsconfig.app.json` — strict TypeScript config for src/
+- `tsconfig.node.json` — TypeScript config for vite.config.ts
+- `vite.config.ts` — minimal Vite config with React plugin
+- `index.html` — standard Vite entry
+- `.gitignore` — standard Node/Vite ignores
+- `src/main.tsx` — mounts App with StrictMode
+- `src/App.tsx` — Hello World component
+
+All extra files (styles/, src/infrastructure/, etc.) that were accidentally created were cleaned up via `rm -rf`.
+
+---
+
+### 17. Mock Data Seed Script
+
+**Prompt:**
+> Generate a seed script to populate 200 records of this data. Need a mock data in db.json file
+
+**Schema provided:**
+- `id` UUID, `policyNumber` String (POL-XXXXXX), `policyholderName` String (APAC names), `lineOfBusiness` Enum (Property, Casualty, A&H, Marine), `status` Enum (Active, Expired, Pending, Cancelled), `premiumAmount` Decimal (1,000–5,000,000), `currency` (USD, SGD, HKD, AUD, JPY, THB), `effectiveDate` Date, `expiryDate` Date, `region` (8 APAC regions), `underwriter` String, `flaggedForReview` Boolean (default false)
+
+**Decision / Output:**
+Created `scripts/seed.js` — a standalone Node.js ES module script that generates 220 policy records with:
+- Realistic APAC names pooled by region (20 names × 8 regions)
+- Region-matched currencies (Singapore→SGD, Japan→JPY, etc.)
+- Random premium amounts between 1,000 and 5,000,000
+- 1-year policy periods with effectiveDate spanning 2020–2024
+- 10% flagged-for-review rate, 20 rotating underwriters
+- Sequential policy numbers: POL-000001 through POL-000220
+
+Added `json-server ^1.0.0-beta.3` to devDependencies and two new npm scripts:
+- `npm run seed` — regenerates db.json with fresh random data
+- `npm run mock` — starts json-server on port 3001
+
+Generated and committed `db.json` with 220 records. Verified json-server returns the correct paginated response shape: `{ first, prev, next, last, pages, items, data[] }`.
+
+---
+
+### 18. Dashboard Page — Pre-Development Clarifications
+
+**Prompt:**
+> Now let's write the code and develop our application step by step. Don't assume things just ask me before developing anything.
+> First there should be a header which would have a toggle button to top right corner for changing the theme from dark to light. Let's have a default theme for our application as light blue gradient horizontally background for light theme. Next the default page dashboardPage which shows the table list of our policies from our mock server, and have pagination of size limit to 10 records with table header like status, line of business, date range, and region.
+
+**Clarification questions asked:**
+1. Besides the theme toggle, what else goes in the header? (logo, nav links, user avatar?)
+2. For dark theme, colour preference — dark grey/charcoal, navy, or other?
+3. Should the table also show policy number and policyholder name?
+4. "Date range" — single column combining effectiveDate → expiryDate?
+5. Should clicking a row do anything (detail view), or list-only?
+
+**User answers:**
+1. Header: app name at centre, toggle at far right
+2. Dark theme: dark grey for now
+3. Yes — policy number and policyholder name should also be shown
+4. Yes — date range as a single column: effectiveDate → expiryDate
+5. Scope for future bulk actions: multi-select via checkboxes, "Flag for Review" bulk action, clear visual feedback on success/failure. Server-side filtering by status, LOB, date range, region to be added. Free-text search across policy number, policyholder name, underwriter. Configurable page size. Summary panel showing counts by status, total premium by LOB, policies expiring within 30 days — updates when filters applied.
+
+**Focus for this step:** Dashboard with list in default state (no active filters).
+
+---
+
+### 19. Dashboard Implementation
+
+**Decision / Output:**
+Installed `antd ^5.24.0`, `@ant-design/icons ^5.6.0`, `dayjs ^1.11.13`.
+
+Created the following files:
+
+**`src/types/policy.ts`**
+- `Policy` interface matching the full schema
+- `PoliciesPageResponse` matching json-server v1 paginated shape
+- `PolicyFilters` interface (status, lineOfBusiness, region, search, dateFrom, dateTo)
+- `PolicySummary` interface (countByStatus, premiumByLOB, expiringWithin30Days)
+- Exported constants: `POLICY_STATUSES`, `LINES_OF_BUSINESS`, `REGIONS`, `DEFAULT_FILTERS`
+
+**`src/contexts/ThemeContext.tsx`**
+- `AppTheme` type: `'light' | 'dark'`
+- `ThemeProvider` with `useState` defaulting to `'light'`
+- `useTheme()` hook with guard
+
+**`src/hooks/usePolicies.ts`**
+- Accepts `{ page, pageSize, filters }`
+- Builds URL params for json-server v1 (`_page`, `_per_page`)
+- Wires status, lineOfBusiness, region filters natively (json-server exact-match)
+- TODO comments for search and date range (next step)
+- `AbortController` for cleanup on unmount/re-render
+- Returns `{ policies, total, loading, error, refetch }`
+
+**`src/hooks/usePolicySummary.ts`**
+- Fetches all matching records without pagination
+- `computeSummary()` calculates countByStatus, premiumByLOB, expiringWithin30Days
+- Returns `{ summary, loading, refetch }`
+
+**`src/components/Header/Header.tsx`**
+- App name centred using flex spacers (true centre independent of right section width)
+- Sun/moon icons flanking an antd Switch
+- Background: white (light) / dark grey (dark)
+
+**`src/components/SummaryPanel/SummaryPanel.tsx`**
+- Row 1: 4 status count cards with colour-coded icons
+- Row 2: 4 LOB premium cards + 1 expiring-within-30-days card
+- Skeleton loading state
+
+**`src/components/FilterBar/FilterBar.tsx`**
+- Search input, Status select, Line of Business select, Region select, Date range picker
+- Status/LOB/Region onChange wired to filter state (affects API calls)
+- Search and date range: state and UI ready, API wiring deferred to next step
+- "Clear filters" button appears only when any filter is active
+
+**`src/components/PolicyTable/PolicyTable.tsx`**
+- Ant Design Table with `rowSelection` checkboxes
+- Columns: Policy Number (fixed left), Policyholder Name, Status (Tag), Line of Business (Tag), Date Range, Region
+- Bulk action toolbar: visible when rows selected, shows "Flag for Review" + "Clear Selection"
+- Flag for Review: PATCH `/policies/:id` with `{ flaggedForReview: true }` for each selected ID
+- antd `App.useApp()` notification on success/failure
+- Configurable page size via `showSizeChanger` (options: 10, 20, 50)
+
+**`src/pages/Dashboard.tsx`**
+- Manages filter state, page, pageSize
+- `handleFilterChange` resets page to 1 on filter change
+- Calls `usePolicies` (table) and `usePolicySummary` (stats) with same filter params
+- `handleBulkActionSuccess` triggers table refetch
+
+**`src/App.tsx`**
+- `ThemeProvider` wraps `AppContent`
+- `AppContent` uses `useTheme()` to configure antd `ConfigProvider` (dark/default algorithm)
+- antd `App` wrapper for notification context
+- Page background: light blue gradient (light) / `#111827` (dark)
+- Header sticky at top, Dashboard in padded `<main>` up to 1440px
+
+---
+
+### 20. Visual Refinements — Header & Background
+
+**Prompt:**
+> Header in dark blue background and the dashboard with much brighter blue than existing and there should be a button for summary to show the information in graph format
+
+**Decision / Output:**
+Installed `recharts ^3.x`.
+
+**Header** (`src/components/Header/Header.tsx`):
+- Background changed from conditional white/dark-grey to fixed `#0a2751` (dark navy) in both themes
+- App name and icons set to white/light colours for contrast on dark background
+- Theme toggle still functional; only the page and antd components respond to the theme switch
+
+**Dashboard background** (`src/App.tsx`):
+- Light theme: `linear-gradient(to right, #3b82f6, #2563eb, #1d4ed8)` — vivid saturated blue
+- Dark theme: `#0c1a2e` — deep navy
+
+**SummaryPanel** (`src/components/SummaryPanel/SummaryPanel.tsx`):
+- Added `viewMode` state (`'cards' | 'chart'`)
+- "View as Chart" / "View as Cards" toggle button in panel header using `BarChartOutlined` / `AppstoreOutlined` icons
+- **Cards view**: unchanged stat tiles
+- **Chart view**:
+  - Donut/Pie chart (`PieChart` + `Pie` innerRadius=68 outerRadius=100) showing policy counts by status with % labels and `Legend`
+  - Bar chart (`BarChart` + `Bar`) showing total premium by LOB with colour-coded bars, Y-axis using `formatPremium` formatter
+  - Expiring ≤ 30 days alert strip always visible in chart mode
+- Fixed recharts TypeScript issues: used `PieLabelRenderProps` for Pie label, `unknown` for Tooltip formatter value
+
+---
+
+### 21. Revert Dashboard Background
+
+**Prompt:**
+> Change the light color code to previous existing color, please remove the brighter blue and keep the existing light blue gradient
+
+**Decision / Output:**
+Reverted `src/App.tsx` light theme background from `linear-gradient(to right, #3b82f6, #2563eb, #1d4ed8)` back to the original `linear-gradient(to right, #dbeafe, #e0f2fe, #eff6ff)`.
+Dark theme background unchanged (`#0c1a2e`). Header dark navy unchanged (`#0a2751`).
