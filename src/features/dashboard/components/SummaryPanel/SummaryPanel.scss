@@ -1,0 +1,37 @@
+.summary-panel {
+  margin-bottom: 24px;
+}
+
+.summary-panel__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.summary-panel__title {
+  font-size: 15px;
+  font-weight: 600;
+  color: inherit;
+}
+
+.summary-panel__skeleton-row {
+  margin-bottom: 0;
+}
+
+.summary-panel__expiring-strip {
+  margin-top: 12px;
+  padding: 8px 12px;
+  background: rgba(250, 173, 20, 0.08);
+  border: 1px solid rgba(250, 173, 20, 0.3);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.summary-panel__expiring-count {
+  color: #faad14;
+  font-weight: 700;
+}

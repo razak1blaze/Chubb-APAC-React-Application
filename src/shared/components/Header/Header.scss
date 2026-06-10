@@ -1,0 +1,49 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  padding: 0 24px;
+  background: #0a2751;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+.header__spacer {
+  flex: 1;
+}
+
+.header__title {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+.header__controls {
+  flex: 1;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+}
+
+.header__icon--sun {
+  font-size: 15px;
+  color: #fbbf24;
+
+  &--dim {
+    color: #6b7280;
+  }
+}
+
+.header__icon--moon {
+  font-size: 15px;
+  color: #94a3b8;
+
+  &--bright {
+    color: #a5b4fc;
+  }
+}

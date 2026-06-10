@@ -1,0 +1,62 @@
+// Raw design values — never used directly in components; always go through semantic tokens
+
+// Color palette
+$color-blue-500: #2563eb;
+$color-blue-600: #1d4ed8;
+$color-blue-50:  #dbeafe;
+$color-blue-100: #e0f2fe;
+$color-blue-200: #eff6ff;
+$color-red-500:  #ef4444;
+$color-green-500: #22c55e;
+$color-gray-50:  #f9fafb;
+$color-gray-100: #f3f4f6;
+$color-gray-400: #9ca3af;
+$color-gray-500: #6b7280;
+$color-gray-900: #111827;
+$color-white:    #ffffff;
+$color-navy-900: #0a2751;
+$color-navy-950: #0c1a2e;
+$color-amber-400: #fbbf24;
+
+// Spacing scale (4px base unit)
+$space-1: 4px;
+$space-2: 8px;
+$space-3: 12px;
+$space-4: 16px;
+$space-5: 20px;
+$space-6: 24px;
+$space-7: 28px;
+$space-8: 32px;
+
+// Typography
+$font-size-xs:   0.75rem;
+$font-size-sm:   0.875rem;
+$font-size-md:   1rem;
+$font-size-lg:   1.125rem;
+$font-size-xl:   1.25rem;
+$font-size-2xl:  1.5rem;
+$font-weight-regular: 400;
+$font-weight-medium:  500;
+$font-weight-bold:    700;
+
+// Border radius
+$radius-sm: 4px;
+$radius-md: 8px;
+$radius-lg: 12px;
+
+// Shadows
+$shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+$shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+$shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.15);
+$shadow-header: 0 2px 8px rgba(0, 0, 0, 0.35);
+
+// Breakpoints
+$bp-sm:  576px;
+$bp-md:  768px;
+$bp-lg:  1024px;
+$bp-xl:  1280px;
+
+// Z-index scale
+$z-sticky: 1000;
+$z-modal:  1050;
+$z-toast:  1100;

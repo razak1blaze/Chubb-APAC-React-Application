@@ -1,0 +1,33 @@
+@use 'tokens.primitives' as *;
+@use 'tokens.semantic' as *;
+@use 'themes';
+
+// Base reset
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: $font-size-md;
+  color: var(--color-text);
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+// Application layout
+.app-wrapper {
+  min-height: 100vh;
+  background: var(--app-bg);
+  transition: background 0.3s ease;
+}
+
+.app-main {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: $space-7 $space-6;
+}

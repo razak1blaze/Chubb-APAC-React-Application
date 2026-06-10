@@ -1,0 +1,39 @@
+@use 'tokens.semantic' as *;
+
+// Light theme (default)
+:root,
+[data-theme='light'] {
+  --color-primary:   #{$color-primary};
+  --color-secondary: #{$color-secondary};
+  --color-danger:    #{$color-danger};
+  --color-success:   #{$color-success};
+  --color-warning:   #{$color-warning};
+  --color-bg:        #{$color-bg};
+  --color-surface:   #{$color-surface};
+  --color-text:      #{$color-text};
+  --color-text-muted: #{$color-text-muted};
+  --color-border:    #{$color-border};
+
+  --app-bg: linear-gradient(to right, #dbeafe, #e0f2fe, #eff6ff);
+
+  --filter-bar-bg: rgba(255, 255, 255, 0.7);
+  --filter-bar-border: rgba(0, 0, 0, 0.06);
+}
+
+[data-theme='dark'] {
+  --color-primary:   #60a5fa;
+  --color-secondary: #f8fafc;
+  --color-danger:    #f87171;
+  --color-success:   #4ade80;
+  --color-warning:   #fcd34d;
+  --color-bg:        #0f172a;
+  --color-surface:   #1e293b;
+  --color-text:      #f8fafc;
+  --color-text-muted: #94a3b8;
+  --color-border:    rgba(255, 255, 255, 0.08);
+
+  --app-bg: #0c1a2e;
+
+  --filter-bar-bg: rgba(30, 41, 59, 0.8);
+  --filter-bar-border: rgba(255, 255, 255, 0.08);
+}

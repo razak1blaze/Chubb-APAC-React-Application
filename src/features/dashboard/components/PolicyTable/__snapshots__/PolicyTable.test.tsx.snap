@@ -1,0 +1,446 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`PolicyTable > matches snapshot 1`] = `
+<DocumentFragment>
+  <div
+    class="css-dev-only-do-not-override-mncuj7 ant-app"
+  >
+    <div
+      id="policy-table-container"
+    >
+      <div
+        class="ant-table-wrapper css-dev-only-do-not-override-mncuj7"
+      >
+        <div
+          class="ant-spin-nested-loading css-dev-only-do-not-override-mncuj7"
+        >
+          <div
+            class="ant-spin-container"
+          >
+            <div
+              class="ant-table ant-table-middle css-dev-only-do-not-override-mncuj7 ant-table-fixed-column ant-table-scroll-horizontal ant-table-has-fix-left"
+              id="policy-table"
+            >
+              <div
+                class="ant-table-container"
+              >
+                <div
+                  class="ant-table-content"
+                  style="overflow-x: auto; overflow-y: hidden;"
+                >
+                  <table
+                    aria-label="Policy Number"
+                    style="width: 960px; min-width: 100%; table-layout: fixed;"
+                  >
+                    <colgroup>
+                      <col
+                        class="ant-table-selection-col"
+                      />
+                      <col
+                        style="width: 140px;"
+                      />
+                      <col
+                        style="width: 190px;"
+                      />
+                      <col
+                        style="width: 110px;"
+                      />
+                      <col
+                        style="width: 150px;"
+                      />
+                      <col
+                        style="width: 210px;"
+                      />
+                      <col
+                        style="width: 130px;"
+                      />
+                    </colgroup>
+                    <thead
+                      class="ant-table-thead"
+                    >
+                      <tr>
+                        <th
+                          class="ant-table-cell ant-table-selection-column ant-table-cell-fix-left"
+                          scope="col"
+                          style="position: sticky; left: 0px;"
+                        >
+                          <div
+                            class="ant-table-selection"
+                          >
+                            <label
+                              class="ant-checkbox-wrapper css-dev-only-do-not-override-mncuj7"
+                            >
+                              <span
+                                class="ant-checkbox ant-wave-target css-dev-only-do-not-override-mncuj7"
+                              >
+                                <input
+                                  aria-label="Select all"
+                                  class="ant-checkbox-input"
+                                  type="checkbox"
+                                />
+                                <span
+                                  class="ant-checkbox-inner"
+                                />
+                              </span>
+                            </label>
+                          </div>
+                        </th>
+                        <th
+                          class="ant-table-cell ant-table-cell-fix-left ant-table-cell-fix-left-last"
+                          scope="col"
+                          style="position: sticky; left: 0px;"
+                        >
+                          Policy Number
+                        </th>
+                        <th
+                          class="ant-table-cell ant-table-cell-ellipsis"
+                          scope="col"
+                          title="Policyholder Name"
+                        >
+                          Policyholder Name
+                        </th>
+                        <th
+                          class="ant-table-cell"
+                          scope="col"
+                        >
+                          Status
+                        </th>
+                        <th
+                          class="ant-table-cell"
+                          scope="col"
+                        >
+                          Line of Business
+                        </th>
+                        <th
+                          class="ant-table-cell"
+                          scope="col"
+                        >
+                          Date Range
+                        </th>
+                        <th
+                          class="ant-table-cell"
+                          scope="col"
+                        >
+                          Region
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody
+                      class="ant-table-tbody"
+                    >
+                      <tr
+                        aria-hidden="true"
+                        class="ant-table-measure-row"
+                        tabindex="-1"
+                      >
+                        <th
+                          class="ant-table-measure-cell"
+                        >
+                          <div
+                            class="ant-table-measure-cell-content"
+                          >
+                            <div
+                              class="ant-table-selection"
+                            >
+                              <label
+                                class="ant-checkbox-wrapper css-dev-only-do-not-override-mncuj7"
+                              >
+                                <span
+                                  class="ant-checkbox ant-wave-target css-dev-only-do-not-override-mncuj7"
+                                >
+                                  <input
+                                    aria-label="Select all"
+                                    class="ant-checkbox-input"
+                                    type="checkbox"
+                                  />
+                                  <span
+                                    class="ant-checkbox-inner"
+                                  />
+                                </span>
+                              </label>
+                            </div>
+                          </div>
+                        </th>
+                        <th
+                          class="ant-table-measure-cell"
+                        >
+                          <div
+                            class="ant-table-measure-cell-content"
+                          >
+                            Policy Number
+                          </div>
+                        </th>
+                        <th
+                          class="ant-table-measure-cell"
+                        >
+                          <div
+                            class="ant-table-measure-cell-content"
+                          >
+                            Policyholder Name
+                          </div>
+                        </th>
+                        <th
+                          class="ant-table-measure-cell"
+                        >
+                          <div
+                            class="ant-table-measure-cell-content"
+                          >
+                            Status
+                          </div>
+                        </th>
+                        <th
+                          class="ant-table-measure-cell"
+                        >
+                          <div
+                            class="ant-table-measure-cell-content"
+                          >
+                            Line of Business
+                          </div>
+                        </th>
+                        <th
+                          class="ant-table-measure-cell"
+                        >
+                          <div
+                            class="ant-table-measure-cell-content"
+                          >
+                            Date Range
+                          </div>
+                        </th>
+                        <th
+                          class="ant-table-measure-cell"
+                        >
+                          <div
+                            class="ant-table-measure-cell-content"
+                          >
+                            Region
+                          </div>
+                        </th>
+                      </tr>
+                      <tr
+                        class="ant-table-row ant-table-row-level-0"
+                        data-row-key="1"
+                      >
+                        <td
+                          class="ant-table-cell ant-table-selection-column ant-table-cell-fix-left"
+                          style="position: sticky; left: 0px;"
+                        >
+                          <label
+                            class="ant-checkbox-wrapper css-dev-only-do-not-override-mncuj7"
+                          >
+                            <span
+                              class="ant-checkbox ant-wave-target css-dev-only-do-not-override-mncuj7"
+                            >
+                              <input
+                                class="ant-checkbox-input"
+                                type="checkbox"
+                              />
+                              <span
+                                class="ant-checkbox-inner"
+                              />
+                            </span>
+                          </label>
+                        </td>
+                        <td
+                          class="ant-table-cell ant-table-cell-fix-left ant-table-cell-fix-left-last"
+                          style="position: sticky; left: 0px;"
+                        >
+                          POL-001
+                        </td>
+                        <td
+                          class="ant-table-cell ant-table-cell-ellipsis"
+                          title="Jane Doe"
+                        >
+                          Jane Doe
+                        </td>
+                        <td
+                          class="ant-table-cell"
+                        >
+                          <span
+                            class="ant-tag ant-tag-success css-dev-only-do-not-override-mncuj7"
+                          >
+                            Active
+                          </span>
+                        </td>
+                        <td
+                          class="ant-table-cell"
+                        >
+                          <span
+                            class="ant-tag ant-tag-blue css-dev-only-do-not-override-mncuj7"
+                          >
+                            Property
+                          </span>
+                        </td>
+                        <td
+                          class="ant-table-cell"
+                        >
+                          2024-01-01 → 2025-01-01
+                        </td>
+                        <td
+                          class="ant-table-cell"
+                        >
+                          Singapore
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+            <ul
+              class="ant-pagination ant-pagination-end ant-pagination-mini ant-table-pagination css-dev-only-do-not-override-mncuj7"
+            >
+              <li
+                class="ant-pagination-total-text"
+              >
+                Total 1 policies
+              </li>
+              <li
+                aria-disabled="true"
+                class="ant-pagination-prev ant-pagination-disabled"
+                title="Previous Page"
+              >
+                <button
+                  class="ant-pagination-item-link"
+                  disabled=""
+                  tabindex="-1"
+                  type="button"
+                >
+                  <span
+                    aria-label="left"
+                    class="anticon anticon-left"
+                    role="img"
+                  >
+                    <svg
+                      aria-hidden="true"
+                      data-icon="left"
+                      fill="currentColor"
+                      focusable="false"
+                      height="1em"
+                      viewBox="64 64 896 896"
+                      width="1em"
+                    >
+                      <path
+                        d="M724 218.3V141c0-6.7-7.7-10.4-12.9-6.3L260.3 486.8a31.86 31.86 0 000 50.3l450.8 352.1c5.3 4.1 12.9.4 12.9-6.3v-77.3c0-4.9-2.3-9.6-6.1-12.6l-360-281 360-281.1c3.8-3 6.1-7.7 6.1-12.6z"
+                      />
+                    </svg>
+                  </span>
+                </button>
+              </li>
+              <li
+                class="ant-pagination-item ant-pagination-item-1 ant-pagination-item-active"
+                tabindex="0"
+                title="1"
+              >
+                <a
+                  rel="nofollow"
+                >
+                  1
+                </a>
+              </li>
+              <li
+                aria-disabled="true"
+                class="ant-pagination-next ant-pagination-disabled"
+                title="Next Page"
+              >
+                <button
+                  class="ant-pagination-item-link"
+                  disabled=""
+                  tabindex="-1"
+                  type="button"
+                >
+                  <span
+                    aria-label="right"
+                    class="anticon anticon-right"
+                    role="img"
+                  >
+                    <svg
+                      aria-hidden="true"
+                      data-icon="right"
+                      fill="currentColor"
+                      focusable="false"
+                      height="1em"
+                      viewBox="64 64 896 896"
+                      width="1em"
+                    >
+                      <path
+                        d="M765.7 486.8L314.9 134.7A7.97 7.97 0 00302 141v77.3c0 4.9 2.3 9.6 6.1 12.6l360 281.1-360 281.1c-3.9 3-6.1 7.7-6.1 12.6V883c0 6.7 7.7 10.4 12.9 6.3l450.8-352.1a31.96 31.96 0 000-50.4z"
+                      />
+                    </svg>
+                  </span>
+                </button>
+              </li>
+              <li
+                class="ant-pagination-options"
+              >
+                <div
+                  aria-label="Page Size"
+                  class="ant-select ant-select-sm ant-select-outlined ant-pagination-options-size-changer css-dev-only-do-not-override-mncuj7 ant-select-single ant-select-show-arrow ant-select-show-search"
+                >
+                  <div
+                    class="ant-select-selector"
+                  >
+                    <span
+                      class="ant-select-selection-wrap"
+                    >
+                      <span
+                        class="ant-select-selection-search"
+                      >
+                        <input
+                          aria-autocomplete="list"
+                          aria-controls="rc_select_TEST_OR_SSR_list"
+                          aria-expanded="false"
+                          aria-haspopup="listbox"
+                          aria-label="Page Size"
+                          aria-owns="rc_select_TEST_OR_SSR_list"
+                          autocomplete="off"
+                          class="ant-select-selection-search-input"
+                          id="rc_select_TEST_OR_SSR"
+                          role="combobox"
+                          type="search"
+                          value=""
+                        />
+                      </span>
+                      <span
+                        class="ant-select-selection-item"
+                        title="10 / page"
+                      >
+                        10 / page
+                      </span>
+                    </span>
+                  </div>
+                  <span
+                    aria-hidden="true"
+                    class="ant-select-arrow"
+                    style="user-select: none; -webkit-user-select: none;"
+                    unselectable="on"
+                  >
+                    <span
+                      aria-label="down"
+                      class="anticon anticon-down ant-select-suffix"
+                      role="img"
+                    >
+                      <svg
+                        aria-hidden="true"
+                        data-icon="down"
+                        fill="currentColor"
+                        focusable="false"
+                        height="1em"
+                        viewBox="64 64 896 896"
+                        width="1em"
+                      >
+                        <path
+                          d="M884 256h-75c-5.1 0-9.9 2.5-12.9 6.6L512 654.2 227.9 262.6c-3-4.1-7.8-6.6-12.9-6.6h-75c-6.5 0-10.3 7.4-6.5 12.7l352.6 486.1c12.8 17.6 39 17.6 51.7 0l352.6-486.1c3.9-5.3.1-12.7-6.4-12.7z"
+                        />
+                      </svg>
+                    </span>
+                  </span>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</DocumentFragment>
+`;

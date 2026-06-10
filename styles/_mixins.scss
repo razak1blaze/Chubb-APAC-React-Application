@@ -1,0 +1,17 @@
+@use 'tokens.primitives' as *;
+
+@mixin mobile {
+  @media (max-width: #{$bp-sm}) { @content; }
+}
+
+@mixin tablet {
+  @media (min-width: #{$bp-sm}) and (max-width: #{$bp-lg}) { @content; }
+}
+
+@mixin desktop {
+  @media (min-width: #{$bp-lg}) { @content; }
+}
+
+@mixin large-screen {
+  @media (min-width: #{$bp-xl}) { @content; }
+}

@@ -1,9 +1,9 @@
 import { ConfigProvider, App as AntApp, theme as antdTheme } from 'antd';
-import { ThemeProvider, useTheme } from './contexts/ThemeContext';
-import { Header } from './components/Header/Header';
-import { Dashboard } from './pages/Dashboard';
+import { ThemeProvider, useTheme } from '@/shared/contexts/ThemeContext';
+import { Header } from '@/shared/components/Header/Header';
+import { Dashboard } from '@/features/dashboard/Dashboard';
 
-// Consumes ThemeContext to configure Ant Design and the page background
+// Applies Ant Design theme algorithm and page background based on active theme
 function AppContent(): React.ReactElement {
   const { theme } = useTheme();
   const isDark = theme === 'dark';
@@ -17,21 +17,14 @@ function AppContent(): React.ReactElement {
     >
       <AntApp>
         <div
-          style={{
-            minHeight: '100vh',
-            background: isDark
-              ? '#0c1a2e'
-              : 'linear-gradient(to right, #dbeafe, #e0f2fe, #eff6ff)',
-            transition: 'background 0.3s ease',
-          }}
+          id="app-wrapper"
+          className="app-wrapper"
+          data-theme={theme}
         >
           <Header />
           <main
-            style={{
-              maxWidth: 1440,
-              margin: '0 auto',
-              padding: '28px 24px',
-            }}
+            id="app-main"
+            className="app-main"
           >
             <Dashboard />
           </main>
@@ -41,6 +34,7 @@ function AppContent(): React.ReactElement {
   );
 }
 
+// Root application component — provides theme context and renders the shell
 export function App(): React.ReactElement {
   return (
     <ThemeProvider>

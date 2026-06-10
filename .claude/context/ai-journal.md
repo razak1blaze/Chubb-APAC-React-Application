@@ -487,3 +487,149 @@ Installed `recharts ^3.x`.
 **Decision / Output:**
 Reverted `src/App.tsx` light theme background from `linear-gradient(to right, #3b82f6, #2563eb, #1d4ed8)` back to the original `linear-gradient(to right, #dbeafe, #e0f2fe, #eff6ff)`.
 Dark theme background unchanged (`#0c1a2e`). Header dark navy unchanged (`#0a2751`).
+
+---
+
+### 22. Canonical Architecture Refactor
+
+**Prompt:**
+> (Implicit — codebase was brought in line with the folder structure defined in `.claude/rules/architecture.md` before continuing with further features.)
+
+**Decision / Output:**
+Reorganised the entire `src/` tree from the initial ad-hoc layout to the canonical architecture defined in the rules. All files were moved and imports updated. No logic changed — pure structural refactor.
+
+| Before | After |
+|---|---|
+| `src/types/policy.ts` | `src/app/core/models/policy.model.ts` |
+| `src/services/loggingService.ts` | `src/infrastructure/logging/loggingService.ts` |
+| `src/services/httpClient.ts` | `src/infrastructure/interceptors/apiClient.ts` |
+| `src/constants/strings.ts` | `src/infrastructure/i18n/strings.ts` |
+| `src/components/ErrorBoundary.tsx` | `src/infrastructure/error/ErrorBoundary.tsx` |
+| `src/contexts/ThemeContext.tsx` | `src/shared/contexts/ThemeContext.tsx` |
+| `src/hooks/useDebounce.ts` | `src/shared/hooks/useDebounce.ts` |
+| `src/components/Header/` | `src/shared/components/Header/` |
+| `src/hooks/usePolicies.ts` + `usePolicySummary.ts` | `src/features/dashboard/hooks/` |
+| `src/components/SummaryPanel/`, `FilterBar/`, `PolicyTable/` | `src/features/dashboard/components/` |
+| `src/pages/Dashboard.tsx` | `src/features/dashboard/Dashboard.tsx` |
+
+New file added as part of this: `src/app/core/services/policyService.ts` — extracted HTTP-call logic from the hooks into the domain service layer. Service exposes three functions: `fetchPoliciesPage`, `fetchAllPolicies`, `flagPolicyForReview`. All funnel through `apiClient.get` / `apiClient.patch` — never raw `fetch`.
+
+`apiClient.ts` updated to export a named object `{ get, patch }` (previously a default function). Abort signal propagated correctly from hooks through the service to the HTTP call.
+
+---
+
+### 23. Full Test Suite
+
+**Prompt:**
+> (Test files were created alongside each source file to comply with the `.claude/rules/testing.md` requirement.)
+
+**Decision / Output:**
+Test files created at the same location as each source file. All tests run via `vitest run` and pass.
+
+| Test file | Coverage focus |
+|---|---|
+| `src/infrastructure/logging/loggingService.test.ts` | Spy on `console.*` — confirms log/info/debug are dev-only and warn/error always fire |
+| `src/infrastructure/interceptors/apiClient.test.ts` | Happy path, non-ok response (maps status → message), network error, AbortError passthrough |
+| `src/app/core/services/policyService.test.ts` | `fetchPoliciesPage` pagination params, status filter, search `_where` OR param, `fetchAllPolicies` no pagination, `flagPolicyForReview` PATCH body |
+| `src/features/dashboard/hooks/usePolicies.test.ts` | Loading state, data on success, error on failure, network throw, filter URL params, search URL params, `refetch()` |
+| `src/features/dashboard/hooks/usePolicySummary.test.ts` | Loading, summary computation, filter propagation |
+| `src/shared/hooks/useDebounce.test.ts` | Returns initial value, debounces after delay, updates on change |
+| `src/shared/contexts/ThemeContext.test.tsx` | Defaults to light, `toggleTheme` switches between light/dark, guard throws outside provider |
+| `src/infrastructure/error/ErrorBoundary.test.tsx` | Renders children normally, catches render error and shows fallback, custom fallback prop |
+| `src/shared/components/Header/Header.test.tsx` | Renders app name, toggle switch present, clicking toggle calls `toggleTheme` |
+| `src/features/dashboard/components/SummaryPanel/SummaryPanel.test.tsx` | Skeleton in loading, count tiles rendered, premiums rendered, chart toggle switch |
+| `src/features/dashboard/components/FilterBar/FilterBar.test.tsx` | Renders all inputs, status select calls `onChange`, clear button visible with active filter |
+| `src/features/dashboard/components/PolicyTable/PolicyTable.test.tsx` | Table renders rows, pagination present, bulk action toolbar visible on selection, flag action calls service |
+| `src/features/dashboard/Dashboard.test.tsx` | Integration: loads with mocked hook data, filters propagated, page resets on filter change |
+| `src/App.test.tsx` | Renders without crash, ThemeProvider wraps content, ConfigProvider receives correct algorithm |
+
+---
+
+## Session 3 — 2026-06-09 — README, Presentation & Screenshots
+
+---
+
+### 24. README.md
+
+**Prompt:**
+> Create a README with the project description, how to start the project and the GitHub link: `https://github.com/razak1blaze/Chubb-APAC-React-Application.git`
+
+**Decision / Output:**
+Created `README.md` at project root with:
+- One-paragraph project description (policy management dashboard for Chubb APAC)
+- Features list: policy table, search, bulk actions, summary panel (cards + charts), theme toggle
+- Tech stack table (React 19, TypeScript, Vite 6, Ant Design 5, SCSS + Tailwind, Recharts, Context API, json-server v1, Vitest)
+- Prerequisites (Node.js v18+, npm v9+)
+- Step-by-step getting started: clone → install → `npm run seed` → `npm run mock` → `npm run dev`
+- Full npm scripts table
+- Project structure diagram (canonical architecture)
+- Architecture layer diagram and responsibilities
+- Development notes (mock server must start before dev server, STRINGS, loggingService, Context-only storage)
+
+Repository link pointed to the `dev` branch: `https://github.com/razak1blaze/Chubb-APAC-React-Application/tree/dev`
+
+---
+
+### 25. PowerPoint Presentation
+
+**Prompt:**
+> Create a presentation for our project with some working project screenshots and the architecture flow and my structure created for AI like .claude folder, its rules and CLAUDE.md files. Add all the required things from the images — 1st and last slides should match image 1 and 3, image 2's data should be on the other slides. Also add our working flow of the live application from the browser. Generate me a PPT.
+
+*(Three HCLTech branded slide images were provided as reference for colour palette and layout.)*
+
+**Key decisions:**
+- **No external packages** — user rejected python-pptx ("why do we need this package, can't we just generate a normal PPT file?"). Switched to **PowerShell COM automation** using the installed PowerPoint 16.0 (`New-Object -ComObject PowerPoint.Application`).
+- **HCLTech brand palette**: Purple `#6B21A8` (rgb 107 33 168) and Blue `#38BDF8` (rgb 56 189 248) from the reference images.
+- **Gradient backgrounds**: Title and Closing slides use `TwoColorGradient(3, 1)` (DiagonalUp, variant 1) with purple → blue gradient. Required `slide.FollowMasterBackground = 0` before the gradient call.
+- **PowerPoint colour encoding**: integers are in BGR format — `r + g*256 + b*65536`.
+- **Dimensions**: 13.333 × 7.5 inches = 960 × 540 points (1 inch = 72 points, 16:9 widescreen).
+- **UTF-8 encoding issue**: PowerShell 5.1 reads `.ps1` files without BOM as Windows-1252, garbling characters like `→` (U+2192). Fix: re-saved the script using `[System.IO.File]::WriteAllText(path, content, [System.Text.UTF8Encoding]::new($true))` with a UTF-8 BOM.
+
+**Output — `Chubb_Project_Radical_Presentation.pptx` (12 slides):**
+
+| # | Title |
+|---|---|
+| 1 | Title slide — HCLTech purple-to-blue diagonal gradient |
+| 2 | Agenda — 5 items matching reference image 2 |
+| 3 | Architecture Design & Decisions |
+| 4 | Project Folder Structure (.claude rules & CLAUDE.md) |
+| 5 | GIT Details & Working Platform |
+| 6 | API Specification (json-server v1 endpoint table) |
+| 7 | AI Working Journal |
+| 8 | App Flow: Dashboard Overview |
+| 9 | App Flow: Summary Panel |
+| 10 | App Flow: Filters, Search & Bulk Actions |
+| 11 | Testing Strategy |
+| 12 | Closing slide — HCLTech gradient, razak1blaze branding |
+
+---
+
+### 26. Application Screenshots Added to PPTX
+
+**Prompt:**
+> Can you add these images as well in the PPTX?
+
+*(Four browser screenshots of the running application at `http://localhost:3000` were provided.)*
+
+**Prompt (follow-up):**
+> Added the images in the folder.
+
+*(User saved the 4 screenshots to `c:\...\Chubb-APAC-React-Application\screenshots\` with timestamp-based names.)*
+
+**Decision / Output:**
+Used a second PowerShell COM script to open the existing PPTX and insert **2 new slides at position 8** (after the AI Journal slide, before the text-based App Flow slides). Each new slide shows two screenshots side-by-side in a 2-up layout for direct theme comparison.
+
+| Slide | Title | Left image | Right image |
+|---|---|---|---|
+| 8 | Application Screenshots — Light Theme | Cards view | Charts view |
+| 9 | Application Screenshots — Dark Theme | Cards view | Charts view |
+
+Image scaling: each column is 6.25" × 6.0". Images are scaled maintaining aspect ratio (`Min(availW/imgW, availH/imgH)`) and centred within the column. Aspect ratio for all 4 screenshots was portrait (~377–380 pts wide × 432 pts tall).
+
+After insertion the PPTX has **14 slides** total. Temporary helper scripts (`gen_ppt.ps1`, `add_screenshots.ps1`) were deleted after use.
+
+Screenshots saved in `screenshots/` folder (git-ignored):
+- `Screenshot 2026-06-09 184305.png` — Light theme, cards view (145 KB)
+- `Screenshot 2026-06-09 184338.png` — Light theme, charts view (126 KB)
+- `Screenshot 2026-06-09 184403.png` — Dark theme, cards view (88 KB)
+- `Screenshot 2026-06-09 184428.png` — Dark theme, charts view (84 KB)

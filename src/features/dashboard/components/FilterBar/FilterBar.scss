@@ -1,0 +1,16 @@
+.filter-bar {
+  margin-bottom: 20px;
+  padding: 16px 20px;
+  background: var(--filter-bar-bg, rgba(255, 255, 255, 0.7));
+  border-radius: 8px;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.filter-bar__active-hint {
+  margin-top: 8px;
+  font-size: 12px;
+  color: #6b7280;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
